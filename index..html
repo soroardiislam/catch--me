@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Catch The Box Game</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .game-area {
+      position: relative;
+      width: 90%;
+      height: 90%;
+      border-radius: 20px;
+      background: white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .box {
+      width: 70px;
+      height: 70px;
+      background: tomato;
+      border-radius: 12px;
+      position: absolute;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .score {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .title {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 18px;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="game-area" id="area">
+    <div class="score">Score: <span id="score">0</span></div>
+    <div class="title">Catch Me If You Can 😆</div>
+    <div class="box" id="box"></div>
+  </div>
+
+  <script>
+    const box = document.getElementById("box");
+    const area = document.getElementById("area");
+    const scoreText = document.getElementById("score");
+
+    let score = 0;
+
+    function moveBox() {
+      const maxX = area.clientWidth - 70;
+      const maxY = area.clientHeight - 70;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      box.style.left = x + "px";
+      box.style.top = y + "px";
+    }
+
+    box.addEventListener("click", () => {
+      score++;
+      scoreText.innerText = score;
+      moveBox();
+    });
+
+    // auto move every second (hard mode 😈)
+    setInterval(moveBox, 1000);
+
+    moveBox();
+  </script>
+</body>
+</html>
